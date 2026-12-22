@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>共テ化学模試2027｜自己採点</title>
+<meta name="description" content="共テ化学模試2027 自己採点サイト">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div><div class="eyebrow">CHEMISTRY MOCK 2027</div><h1>共テ化学模試2027</h1></div>
+    <a class="summary-link" href="共テ化学模試2027 問題.pdf" download>問題冊子をダウンロード</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro card">
+    <h2>自己採点</h2>
+    <p>解答番号1〜32の解答を入力してください。入力すると次の欄へ自動で移動します。</p>
+    <div class="file-links">
+      <a class="button secondary" href="共テ化学模試2027 問題.pdf" target="_blank" rel="noopener">問題冊子を開く</a>
+      <a class="button secondary" id="explanationLink" href="共テ化学模試2027 解答解説.pdf" target="_blank" rel="noopener" hidden>解答・解説PDFを開く</a>
+    </div>
+  </section>
+
+  <section id="entrySection" class="card">
+    <div class="section-head">
+      <div><h2>解答入力</h2><p class="muted">各欄に選択肢の番号を入力してください。</p></div>
+      <div class="progress" id="progress">入力済み 0 / 32</div>
+    </div>
+    <div class="entry-layout">
+      <div id="answerGrid" class="answer-grid"></div>
+      <aside class="keyboard-panel">
+        <h3>専用キーボード</h3>
+        <div class="keypad" id="keypad">
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+          <button data-key="clear" class="key-sub">消去</button><button data-key="0">0</button><button data-key="back" class="key-sub">戻る</button>
+          <button data-key="next" class="key-wide">次へ</button>
+        </div>
+        <p class="muted small">PCではキーボードからも入力できます。</p>
+      </aside>
+    </div>
+    <div class="submit-row">
+      <span id="unanswered" class="muted">未入力：32箇所</span>
+      <button id="reviewButton" class="button primary">自己採点結果を確認する</button>
+    </div>
+  </section>
+
+  <section id="confirmSection" class="card" hidden>
+    <h2>自己採点結果の登録確認</h2>
+    <p>登録すると解答を変更できなくなります。登録後に正誤・得点・統計情報を確認できます。</p>
+    <p class="warning">登録後は解答を修正できません。入力内容を確認してください。</p>
+    <div id="confirmAnswers" class="confirm-list"></div>
+    <div class="submit-row">
+      <button id="backButton" class="button secondary">入力画面に戻る</button>
+      <button id="registerButton" class="button primary">この内容で登録する</button>
+    </div>
+  </section>
+
+  <section id="resultSection" class="card" hidden>
+    <h2>自己採点結果</h2>
+    <div class="total-result"><span>総得点</span><strong id="totalScore">--</strong><span>/ 100点</span></div>
+    <p id="deviation" class="deviation"></p>
+    <h3>大問別結果</h3>
+    <p id="respondentCount" class="muted"></p>
+    <div id="sectionResults" class="section-results"></div>
+    <h3>解答番号別結果</h3>
+    <div class="table-wrap">
+      <table class="result-table">
+        <thead><tr><th>解答番号</th><th>入力</th><th>正解</th><th>得点</th><th>正答率</th></tr></thead>
+        <tbody id="detailRows"></tbody>
+      </table>
+    </div>
+    <p class="muted small">統計値は現在このブラウザ内に保存された登録データに基づく暫定値です。Supabase接続後に全受験者共通の統計へ切り替えます。</p>
+    <div class="file-links">
+      <a class="button primary" href="共テ化学模試2027 解答解説.pdf" target="_blank" rel="noopener">解答・解説PDFを開く</a>
+      <a class="button secondary" href="共テ化学模試2027 問題.pdf" download>問題冊子をダウンロード</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap">共テ化学模試2027</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
