@@ -1,3 +1,4 @@
+あああaappjis
 const ANSWERS=[2,6,6,1,1,3,1,4,4,4,8,3,4,3,2,2,1,3,1,5,3,4,6,4,6,2,1,3,3,4,4,1];
 const POINTS=[3,4,3,3,3,4,3,4,3,3,1,1,1,4,3,3,4,3,3,4,3,4,3,3,3,4,4,3,3,4,3,3];
 const GROUPS=[{name:"第1問",start:0,end:5},{name:"第2問",start:6,end:13},{name:"第3問",start:14,end:19},{name:"第4問",start:20,end:25},{name:"第5問",start:26,end:31}];
@@ -58,24 +59,7 @@ function renderResult(record) {
   // 総得点
   $("totalScore").textContent = record.score;
 
-  // 偏差値（統計対象者が2人以上の場合）
-  const scores = all.map(r => r.score);
-  const avg = mean(scores);
 
-  if (scores.length >= 2) {
-    const variance = mean(scores.map(s => (s - avg) ** 2));
-    const sd = Math.sqrt(variance);
-
-    $("deviation").textContent = sd > 0
-      ? `暫定偏差値：${(50 + 10 * (record.score - avg) / sd).toFixed(1)}`
-      : "偏差値：算出できません";
-  } else {
-    $("deviation").textContent = "偏差値：統計データ不足";
-  }
-
-  // 統計対象者数
-  $("respondentCount").textContent =
-    `統計対象の受験者数：${all.length}人`;
 
   // 大問別結果
   $("sectionResults").innerHTML = GROUPS.map(g => {
@@ -86,16 +70,7 @@ function renderResult(record) {
       ? Math.max(...sectionScores)
       : 0;
 
-    return `
-      <div class="section-result">
-        <strong>${score} / 20点</strong>
-        <span>${g.name}</span>
-        <p>平均：${sectionScores.length ? sectionAvg.toFixed(1) : "--"}点</p>
-        <p>最高：${sectionScores.length ? sectionMax : "--"}点</p>
-        <p>受験者数：${sectionScores.length}人</p>
-      </div>
-    `;
-  }).join("");
+
 
   // 解答番号別結果
   $("detailRows").innerHTML = ANSWERS.map((answer, i) => {
