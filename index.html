@@ -11,24 +11,9 @@
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-<header class="site-header">
-  <div class="wrap header-inner">
-    <div>
-      <div class="eyebrow">
-        <h1>共テ化学模試2027</h1>
-      </div>
-
-      <div class="header-links">
-        <a class="summary-link" href="共テ化学模試2027 問題.pdf" download>
-          問題冊子をダウンロード
-        </a>
-        <a class="summary-link" href="https://kefeng62.github.io/-chemistry-mock-kefene/">
-          化学模試まとめ
-        </a>
-      </div>
-    </div>
+    <div><div class="eyebrow">CHEMISTRY MOCK 2027</div><h1>共テ化学模試2027</h1></div>
+    <a class="summary-link" href="共テ化学模試2027 問題.pdf" download>問題冊子をダウンロード</a>
   </div>
-</header>
 </header>
 <main class="wrap">
   <section class="intro card">
@@ -55,6 +40,8 @@
           <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
           <button data-key="clear" class="key-sub">消去</button><button data-key="0">0</button><button data-key="back" class="key-sub">戻る</button>
           <button data-key="next" class="key-wide">次へ</button>
+        </div>
+
       </aside>
     </div>
     <div class="submit-row">
@@ -81,6 +68,13 @@
     <h3>大問別結果</h3>
     <p id="respondentCount" class="muted"></p>
     <div id="sectionResults" class="section-results"></div>
+    <h3>解答番号別結果</h3>
+    <div class="table-wrap">
+      <table class="result-table">
+        <thead><tr><th>解答番号</th><th>入力</th><th>正解</th><th>得点</th><th>正答率</th></tr></thead>
+        <tbody id="detailRows"></tbody>
+      </table>
+    </div>
     <div class="file-links">
       <a class="button primary" href="共テ化学模試2027 解答解説.pdf" target="_blank" rel="noopener">解答・解説PDFを開く</a>
       <a class="button secondary" href="共テ化学模試2027 問題.pdf" download>問題冊子をダウンロード</a>
