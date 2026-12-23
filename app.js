@@ -48,22 +48,6 @@ $("registerButton").addEventListener("click",()=>{
   $("confirmSection").hidden=true;$("entrySection").hidden=true;$("resultSection").hidden=false;
   $("explanationLink").hidden=false;renderResult(registration);
 });
-function renderResult(rec){
-  $("totalScore").textContent=rec.score;
-  const all=statsLoad();
-  $("respondentCount").textContent=`統計対象の受験者数：${all.length}人`;
-  const totals=all.map(x=>x.score);
-  const avg=mean(totals),sd=Math.sqrt(mean(totals.map(x=>(x-avg)**2)));
-  $("deviation").textContent=totals.length>1&&sd>0?`暫定偏差値：${(50+10*(rec.score-avg)/sd).toFixed(1)}`:"暫定偏差値：統計データが蓄積されると表示されます";
-  $("sectionResults").innerHTML=GROUPS.map(g=>{
-    const own=sectionScore(rec,g),vals=all.map(x=>sectionScore(x,g));
-    return `<div class="section-result"><b>${g.name}</b><strong>${own} / 20点</strong><span class="muted small">平均 ${vals.length?mean(vals).toFixed(1):"—"}点</span><br><span class="muted small">最高 ${vals.length?Math.max(...vals):"—"}点</span><br><span class="muted small">受験者 ${vals.length}人</span></div>`;
-  }).join("");
-  $("detailRows").innerHTML=rec.values.map((v,i)=>{
-    const ok=Number(v)===ANSWERS[i],rate=all.length?100*all.filter(x=>Number(x.values[i])===ANSWERS[i]).length/all.length:null;
-    return `<tr><td>${i+1}</td><td>${v===""?"未入力":v}</td><td>${ANSWERS[i]}</td><td class="${ok?"correct":"incorrect"}">${ok?POINTS[i]:0} / ${POINTS[i]}</td><td>${rate===null?"—":rate.toFixed(1)+"%"}</td></tr>`;
-  }).join("");
-}
 function restore(){
   try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));if(saved&&Array.isArray(saved.values)&&saved.values.length===32){registration=saved;values=[...saved.values];locked=true;$("entrySection").hidden=true;$("confirmSection").hidden=true;$("resultSection").hidden=false;$("explanationLink").hidden=false;renderResult(saved);return;}}catch{}
   buildInputs();
