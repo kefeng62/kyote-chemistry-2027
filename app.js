@@ -58,42 +58,68 @@ function renderResult(record) {
   // 総得点
   $("totalScore").textContent = record.score;
 
+  // 偏差値
+  const totals = all.map(x => x.score);
+  const avg = mean(totals);
+  const sd = Math.sqrt(
+    mean(totals.map(x => (x - avg) ** 2))
+  );
 
+  $("deviation").textContent =
+    totals.length >= 2 && sd > 0
+      ? `暫定偏差値：${(50 + 10 * (record.score - avg) / sd).toFixed(1)}`
+      : "暫定偏差値：統計データが蓄積されると表示されます";
+
+  // 受験者数
+  $("respondentCount").textContent =
+    `統計対象の受験者数：${all.length}人`;
 
   // 大問別結果
   $("sectionResults").innerHTML = GROUPS.map(g => {
-    const score = sectionScore(record, g);
-    const sectionScores = all.map(r => sectionScore(r, g));
-    const sectionAvg = mean(sectionScores);
-    const sectionMax = sectionScores.length
-      ? Math.max(...sectionScores)
-      : 0;
+    const own = sectionScore(record, g);
+    const scores = all.map(x => sectionScore(x, g));
 
-
+    return `
+      <div class="section-result">
+        <b>${g.name}</b>
+        <strong>${own} / 20点</strong>
+        <span class="muted small">
+          平均 ${scores.length ? mean(scores).toFixed(1) : "—"}点
+        </span><br>
+        <span class="muted small">
+          最高 ${scores.length ? Math.max(...scores) : "—"}点
+        </span><br>
+        <span class="muted small">
+          受験者 ${scores.length}人
+        </span>
+      </div>
+    `;
+  }).join("");
 
   // 解答番号別結果
-  $("detailRows").innerHTML = ANSWERS.map((answer, i) => {
-    const input = record.values[i];
-    const correct = Number(input) === answer;
-    const correctCount = all.filter(
-      r => Number(r.values[i]) === answer
+  $("detailRows").innerHTML = record.values.map((v, i) => {
+    const correct = Number(v) === ANSWERS[i];
+
+    const count = all.filter(
+      x => Number(x.values[i]) === ANSWERS[i]
     ).length;
 
     const rate = all.length
-      ? `${(correctCount / all.length * 100).toFixed(1)}%`
-      : "--";
+      ? (count / all.length * 100).toFixed(1) + "%"
+      : "—";
 
     return `
       <tr>
         <td>${i + 1}</td>
+        <td>${v === "" ? "未入力" : v}</td>
+        <td>${ANSWERS[i]}</td>
         <td class="${correct ? "correct" : "incorrect"}">
-          ${input === "" ? "未入力" : input}
+          ${correct ? POINTS[i] : 0} / ${POINTS[i]}
         </td>
-        <td>${answer}</td>
-        <td>${POINTS[i]}</td>
         <td>${rate}</td>
       </tr>
     `;
   }).join("");
 }
+
 restore();
