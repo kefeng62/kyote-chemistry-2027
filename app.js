@@ -58,22 +58,6 @@ function renderResult(record) {
   // 総得点
   $("totalScore").textContent = record.score;
 
-  // 偏差値
-  const totals = all.map(x => x.score);
-  const avg = mean(totals);
-  const sd = Math.sqrt(
-    mean(totals.map(x => (x - avg) ** 2))
-  );
-
-  $("deviation").textContent =
-    totals.length >= 2 && sd > 0
-      ? `暫定偏差値：${(50 + 10 * (record.score - avg) / sd).toFixed(1)}`
-      : "暫定偏差値：統計データが蓄積されると表示されます";
-
-  // 受験者数
-  $("respondentCount").textContent =
-    `統計対象の受験者数：${all.length}人`;
-
   // 大問別結果
   $("sectionResults").innerHTML = GROUPS.map(g => {
     const own = sectionScore(record, g);
@@ -83,15 +67,6 @@ function renderResult(record) {
       <div class="section-result">
         <b>${g.name}</b>
         <strong>${own} / 20点</strong>
-        <span class="muted small">
-          平均 ${scores.length ? mean(scores).toFixed(1) : "—"}点
-        </span><br>
-        <span class="muted small">
-          最高 ${scores.length ? Math.max(...scores) : "—"}点
-        </span><br>
-        <span class="muted small">
-          受験者 ${scores.length}人
-        </span>
       </div>
     `;
   }).join("");
